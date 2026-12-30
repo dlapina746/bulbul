@@ -4,24 +4,23 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace udalcova
-{
-  class Bubble final: public Shape
-  {
-  public:
-    Bubble(const point_t & pos, const point_t & circle, double radius);
+namespace udalcova {
+class Bubble final : public Shape {
+public:
+  Bubble(const point_t &pos, const point_t &circle, double radius);
 
-    double getArea() const noexcept override;
-    rectangle_t getFrameRect() const noexcept override;
-    void move(const point_t & pos) noexcept override;
-    void move(double dx, double dy) noexcept override;
-    void scale(double k) override;
+  double getArea() const noexcept override;
+  rectangle_t getFrameRect() const noexcept override;
+  void move(const point_t &pos) noexcept override;
+  void move(double dx, double dy) noexcept override;
+  void scale(double k) override;
+  Shape *clone() const override;
 
-  private:
-    point_t pos_;
-    point_t circle_;
-    double radius_;
-  };
-}
+private:
+  point_t pos_;
+  point_t circle_;
+  double radius_;
+};
+} // namespace udalcova
 
 #endif

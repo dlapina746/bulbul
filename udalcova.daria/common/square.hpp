@@ -4,24 +4,22 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace udalcova
-{
-  class Square final: public Shape
-  {
-  public:
-    Square(const point_t & pos, double side);
+namespace udalcova {
+class Square final : public Shape {
+public:
+  Square(const point_t &pos, double side);
 
-    double getArea() const noexcept override;
-    rectangle_t getFrameRect() const noexcept override;
-    void move(const point_t & pos) noexcept override;
-    void move(double dx, double dy) noexcept override;
-    void scale(double k) override;
-    Shape * clone() const override;
+  double getArea() const noexcept override;
+  rectangle_t getFrameRect() const noexcept override;
+  void move(const point_t &pos) noexcept override;
+  void move(double dx, double dy) noexcept override;
+  void scale(double k) override;
+  Shape *clone() const override;
 
-  private:
-    point_t pos_;
-    double side_;
-  };
-}
+private:
+  point_t pos_;
+  double side_;
+};
+} // namespace udalcova
 
 #endif
